@@ -1,143 +1,541 @@
+
 <!doctype html>
 <html lang="vi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090d2a">
-<title>Một món quà nhỏ dành cho công chúa ✨</title>
+<meta name="theme-color" content="#ffd6e7">
+<title>Món quà dành cho công chúa 💗</title>
+
 <style>
-:root{--night:#080d29;--pink:#ffb8d2;--gold:#ffe7a8;--lav:#c7c8ff}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;overflow-x:hidden;color:#fff;font-family:Georgia,"Times New Roman",serif;background:radial-gradient(ellipse at 50% 110%,#35336b 0%,#171b48 38%,#080d29 78%);display:grid;place-items:center;padding:28px 16px}
-.sky,.sky:before,.sky:after{position:fixed;inset:0;pointer-events:none;content:"";background-image:radial-gradient(2px 2px at 10% 20%,#fff 98%,transparent),radial-gradient(1px 1px at 30% 70%,#ffe8b5 98%,transparent),radial-gradient(2px 2px at 70% 15%,#fff 98%,transparent),radial-gradient(1px 1px at 85% 55%,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 55% 42%,#c8caff 98%,transparent),radial-gradient(1px 1px at 18% 88%,#fff 98%,transparent);background-size:340px 290px;opacity:.8;animation:twinkle 5s ease-in-out infinite alternate}
-.sky:before{transform:translate(90px,40px) scale(1.2);opacity:.5;animation-delay:1s}.sky:after{transform:translate(-70px,-30px);opacity:.4;animation-delay:2s}
-@keyframes twinkle{from{opacity:.25}to{opacity:.95}}
-.wrap{width:min(100%,650px);text-align:center;position:relative;z-index:1}
-.eyebrow{letter-spacing:.28em;text-transform:uppercase;font:11px Arial,sans-serif;color:#d6d5ff}
-h1{font-size:clamp(30px,7vw,48px);font-weight:normal;line-height:1.15;margin:14px 0 10px;text-shadow:0 0 24px #b5b8ff66}
-.sub{color:#d9d9f4;font-size:16px;line-height:1.6;margin:0 auto 24px;max-width:430px}
-.scene{height:280px;display:grid;place-items:center;position:relative}
-.moon{position:absolute;right:10%;top:8px;width:65px;height:65px;border-radius:50%;background:#fff1c9;box-shadow:0 0 35px #ffe7a888}
-.moon:after{content:"";position:absolute;left:17px;top:-7px;width:65px;height:65px;border-radius:50%;background:#11163e}
-#heartCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
-.gift{position:relative;width:180px;height:150px;cursor:pointer;filter:drop-shadow(0 15px 20px #0008);transition:transform .3s}
+
+body{
+ margin:0;
+ min-height:100vh;
+ overflow-x:hidden;
+ color:#713d59;
+ font-family:Georgia,serif;
+ background:
+ radial-gradient(ellipse at 50% 100%,#ffb5d0,transparent 65%),
+ linear-gradient(145deg,#fff0f6,#ffd6e7,#ffe9f1);
+ display:grid;
+ place-items:center;
+ padding:28px 16px;
+}
+
+/* TRÁI TIM BAY */
+.sky{
+ position:fixed;
+ inset:0;
+ overflow:hidden;
+ pointer-events:none;
+ z-index:0;
+}
+
+.sky:before,.sky:after{
+ content:"♡    ♥    ♡    ♥    ♡    ♥    ♡";
+ position:absolute;
+ white-space:nowrap;
+ color:#ff80ad;
+ font-size:27px;
+ letter-spacing:22px;
+ opacity:.28;
+ animation:floatHearts 18s linear infinite;
+}
+
+.sky:before{top:18%;left:-30%}
+.sky:after{
+ top:72%;
+ left:-60%;
+ animation-duration:25s;
+ animation-direction:reverse;
+ color:#ff4f94;
+}
+
+@keyframes floatHearts{
+ from{transform:translateX(0) translateY(0)}
+ to{transform:translateX(100vw) translateY(-35px)}
+}
+
+.wrap{
+ width:min(100%,650px);
+ text-align:center;
+ position:relative;
+ z-index:1;
+}
+
+.eyebrow{
+ letter-spacing:.2em;
+ text-transform:uppercase;
+ font:11px Arial,sans-serif;
+ color:#c45d89;
+}
+
+h1{
+ font-size:clamp(30px,7vw,48px);
+ font-weight:normal;
+ margin:14px 0 10px;
+ color:#bd5988;
+ text-shadow:0 3px 15px #fff;
+}
+
+.sub{
+ color:#965c79;
+ font-size:16px;
+ line-height:1.6;
+ margin:0 auto 20px;
+ max-width:430px;
+}
+
+.scene{
+ height:280px;
+ display:grid;
+ place-items:center;
+ position:relative;
+}
+
+.moon{
+ position:absolute;
+ right:10%;
+ top:8px;
+ width:58px;
+ height:58px;
+ border-radius:50%;
+ background:#fff4bd;
+ box-shadow:0 0 30px #fff2bbaa;
+}
+
+/* HỘP QUÀ */
+.gift{
+ position:relative;
+ width:180px;
+ height:150px;
+ cursor:pointer;
+ z-index:3;
+ filter:drop-shadow(0 12px 15px #c76b9c55);
+ transition:transform .3s,opacity .6s;
+}
+
 .gift:hover{transform:translateY(-5px) scale(1.03)}
-.base{position:absolute;bottom:0;left:10px;width:160px;height:105px;border-radius:8px 8px 12px 12px;background:linear-gradient(110deg,#c54f91,#f18bb7 55%,#b83d83);border:1px solid #ffcae2}
-.base:before{content:"";position:absolute;left:68px;top:0;width:25px;height:100%;background:linear-gradient(90deg,#ffe2a4,#fff0c7,#e6a95d)}
-.lid{position:absolute;left:0;top:29px;width:180px;height:34px;border-radius:7px;background:linear-gradient(110deg,#f08ab8,#ffc1d9,#d85b9a);border:1px solid #ffd6e8;transform-origin:15px 28px;transition:transform .9s cubic-bezier(.2,.8,.2,1),top .9s}
-.bow{position:absolute;left:70px;top:4px;width:40px;height:34px;z-index:2}
-.bow:before,.bow:after{content:"";position:absolute;width:24px;height:24px;border:7px solid #ffe5a5;border-radius:80% 20% 80% 20%;transform:rotate(25deg)}
-.bow:after{left:18px;transform:scaleX(-1) rotate(25deg)}
-.knot{position:absolute;left:17px;top:15px;width:12px;height:12px;border-radius:50%;background:#ffe5a5;z-index:3}
-.gift.open .lid{transform:translate(-15px,-95px) rotate(-24deg)}
-.gift.open .bow{transform:translate(-15px,-95px) rotate(-24deg);transition:transform .9s}
-.glow{position:absolute;bottom:55px;width:230px;height:110px;border-radius:50%;background:#ffacd955;filter:blur(28px);opacity:0;transition:opacity .8s}
-.gift.open~.glow{opacity:1}
-.hint{font:12px Arial,sans-serif;color:#c7c8e8;letter-spacing:.12em;margin-top:-8px}
-button{border:1px solid #f8c6df;background:linear-gradient(135deg,#f3a6ca,#d977ad);color:#32152d;padding:13px 22px;border-radius:999px;font-weight:bold;font-size:14px;cursor:pointer;box-shadow:0 6px 22px #dc80b555;transition:transform .2s}
+
+.base{
+ position:absolute;
+ bottom:0;
+ left:10px;
+ width:160px;
+ height:105px;
+ border-radius:8px 8px 12px 12px;
+ background:linear-gradient(110deg,#e86b9e,#ffafd0 55%,#dc5594);
+ border:1px solid #fff0f7;
+}
+
+.base:before{
+ content:"";
+ position:absolute;
+ left:68px;
+ top:0;
+ width:25px;
+ height:100%;
+ background:linear-gradient(90deg,#ffe2a4,#fff0c7,#e6a95d);
+}
+
+.lid{
+ position:absolute;
+ left:0;
+ top:29px;
+ width:180px;
+ height:34px;
+ border-radius:7px;
+ background:linear-gradient(110deg,#f08ab8,#ffc1d9,#d85b9a);
+ border:1px solid #fff0f7;
+ transform-origin:15px 28px;
+ transition:transform .9s cubic-bezier(.2,.8,.2,1);
+}
+
+.bow{
+ position:absolute;
+ left:70px;
+ top:4px;
+ width:40px;
+ height:34px;
+ z-index:2;
+ transition:transform .9s;
+}
+
+.bow:before,.bow:after{
+ content:"";
+ position:absolute;
+ width:24px;
+ height:24px;
+ border:7px solid #ffe5a5;
+ border-radius:80% 20% 80% 20%;
+ transform:rotate(25deg);
+}
+
+.bow:after{
+ left:18px;
+ transform:scaleX(-1) rotate(25deg);
+}
+
+.knot{
+ position:absolute;
+ left:87px;
+ top:19px;
+ width:12px;
+ height:12px;
+ border-radius:50%;
+ background:#ffe5a5;
+ z-index:3;
+}
+
+.gift.open .lid{
+ transform:translate(-15px,-95px) rotate(-24deg);
+}
+
+.gift.open .bow{
+ transform:translate(-15px,-95px) rotate(-24deg);
+}
+
+/* GẤU BÔNG ÔM TRÁI TIM */
+.bear{
+ position:absolute;
+ width:205px;
+ height:220px;
+ bottom:0;
+ left:50%;
+ transform:translateX(-50%) scale(.65) translateY(30px);
+ opacity:0;
+ transition:all .9s cubic-bezier(.2,.8,.2,1);
+ filter:drop-shadow(0 10px 12px #c66a9255);
+}
+
+.scene.revealed .gift{
+ opacity:0;
+ transform:scale(.5) translateY(30px);
+ pointer-events:none;
+}
+
+.scene.revealed .bear{
+ opacity:1;
+ transform:translateX(-50%) scale(1) translateY(0);
+ animation:bob 2.5s ease-in-out infinite;
+}
+
+@keyframes bob{
+ 0%,100%{translate:0 0}
+ 50%{translate:0 -7px}
+}
+
+.glow{
+ position:absolute;
+ bottom:45px;
+ width:230px;
+ height:110px;
+ border-radius:50%;
+ background:#ffacd9;
+ filter:blur(35px);
+ opacity:0;
+ transition:opacity .8s;
+}
+
+.scene.revealed .glow{opacity:.65}
+
+.hint{
+ font:12px Arial,sans-serif;
+ color:#bb6890;
+ letter-spacing:.12em;
+ margin-top:-8px;
+}
+
+button{
+ border:1px solid #f8c6df;
+ background:linear-gradient(135deg,#ffb6d2,#f17bad);
+ color:#71304f;
+ padding:13px 22px;
+ border-radius:999px;
+ font-weight:bold;
+ font-size:14px;
+ cursor:pointer;
+ box-shadow:0 6px 22px #dc80b555;
+ transition:transform .2s;
+}
+
 button:hover{transform:translateY(-2px)}
-button:focus-visible{outline:3px solid white;outline-offset:4px}
-.letter{display:none;margin:12px auto 0;max-width:510px;text-align:left;padding:25px 25px 22px;border:1px solid #f4d6e7aa;border-radius:18px;background:linear-gradient(145deg,#fff8f0f2,#fbe4f0f2);color:#473047;box-shadow:0 18px 55px #0006;animation:rise .8s ease both}
+
+.letter{
+ display:none;
+ margin:18px auto 0;
+ max-width:510px;
+ text-align:left;
+ padding:25px;
+ border:1px solid #f4bfd8;
+ border-radius:18px;
+ background:linear-gradient(145deg,#fffafc,#ffe9f2);
+ color:#71445d;
+ box-shadow:0 18px 45px #c96d9b33;
+ animation:rise .8s ease both;
+}
+
 .letter.show{display:block}
-@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
-.letter h2{text-align:center;font-weight:normal;color:#9a4777;font-size:25px;margin:0 0 16px}
-.letter p{font-size:17px;line-height:1.8;margin:0 0 12px}
-.sign{text-align:right;color:#9a4777;font-style:italic;margin-top:16px}
-.footer{font:11px Arial,sans-serif;letter-spacing:.12em;color:#aaaed7;margin-top:26px}
-.spark{position:fixed;pointer-events:none;z-index:3;font-size:20px;animation:float 2.4s ease-out forwards}
-@keyframes float{to{transform:translate(var(--x),-180px) rotate(35deg);opacity:0}}
-@media(max-width:420px){.scene{height:250px}.letter{padding:20px}.letter p{font-size:16px}}
+
+@keyframes rise{
+ from{opacity:0;transform:translateY(22px) scale(.97)}
+ to{opacity:1;transform:none}
+}
+
+.letter h2{
+ text-align:center;
+ font-weight:normal;
+ color:#c35b8d;
+ font-size:23px;
+ margin:0 0 16px;
+}
+
+.letter p{
+ font-size:17px;
+ line-height:1.8;
+ margin:0 0 12px;
+}
+
+.sign{
+ text-align:right;
+ color:#c35b8d;
+ font-style:italic;
+ margin-top:16px;
+}
+
+.footer{
+ font:11px Arial,sans-serif;
+ letter-spacing:.12em;
+ color:#bd7296;
+ margin-top:26px;
+}
+
+.spark{
+ position:fixed;
+ pointer-events:none;
+ z-index:5;
+ font-size:23px;
+ animation:float 2.5s ease-out forwards;
+}
+
+@keyframes float{
+ to{
+ transform:translate(var(--x),-180px) rotate(35deg);
+ opacity:0;
+ }
+}
+
+@media(max-width:420px){
+ .scene{height:250px}
+ .letter{padding:20px}
+ .letter p{font-size:16px}
+}
 </style>
 </head>
+
 <body>
 <div class="sky"></div>
+
 <main class="wrap">
-  <div class="eyebrow">✦ một món quà nhỏ đg đợi chị ✦</div>
-  <h1>Gửi nàng công chúa</h1>
-  <p class="sub">Có một món quà bé xíu đang đợi được mở…<br>Chạm vào chiếc hộp nhỏ này henn ✨</p>
-  <section class="scene" aria-label="Hộp quà bí mật">
-    <canvas id="heartCanvas" aria-hidden="true"></canvas>
-    <div class="moon"></div>
-    <div class="gift" id="gift" role="button" tabindex="0" aria-label="Mở hộp quà">
-      <div class="bow"></div><div class="knot"></div><div class="base"></div><div class="lid"></div>
-    </div>
-    <div class="glow"></div>
-  </section>
-  <div class="hint" id="hint">CHẠM ĐỂ MỞ QUÀ</div>
-  <div style="margin-top:22px"><button id="openBtn">Mở món quà ✨</button></div>
-  <article class="letter" id="letter">
-    <h2>Gửi công chúa của những ngày bình yên 🌷</h2>
-    <p>Hỏng biết hôm nay công chúa đã vui hơn chút nào ch tay đã đỡ đauu chuaa, nhưng mong sauu khi chị mở món quà nhỏ này, chị sẽ nhận đc một chút dịu dàng cụa emm.</p>
-    <p>Nếu hôm nay có điều gì khiến chị không vui, thì cho phép em gửi đến chị một bầu trờii nhìuu saooo nì để mọi muộn phiền sẽ nhẹ đi một chút hen.</p>
-    <p>Em kh biet phải làm sao để chị có thể vô tư đc như mọi ngày nếu em có làm chị buồn lòng thì hãy cho emm bày tỏ 1 tấm lòng thànhh, em có 1 lời chút nhỏ mún gửi đến chị mong chị luôn được yêu thương luon có thật nhìu lý do để mỉm cười. Còn nếu chị vẫn còn phận lòng em chuyện lúc tối thì… cho em xin một cơ hội chuộc lũi nhenn🥺 chị buồn là em biec hếtt hong có giấuu đc đâuu nên chị thoải mái với em henn, cứ thoải máii ns ra để em chỉnh cho hai chị em mình lúc nào cx trong trạng tháii vui vẻ nhaa nhaaa</p>
-    <p class="sign">Một món quà nhỏ, gửi đến cô Công Chúaa nhỏo. 💗</p>
-  </article>
-  <div class="footer">MONG NHỮNG ĐIỀU DỊU DÀNG SẼ TÌM ĐẾN CHỊ</div>
+
+ <div class="eyebrow">♡ một món quà nhỏ dành riêng cho chị ♡</div>
+
+ <h1>Gửi nàng công chúa</h1>
+
+ <p class="sub">
+ Có một món quà bé xíu đang đợi được mở…<br>
+ Chạm vào chiếc hộp nhé! 💗
+ </p>
+
+ <section class="scene" id="scene">
+
+  <div class="moon"></div>
+
+  <div class="gift" id="gift" role="button" tabindex="0" aria-label="Mở hộp quà">
+   <div class="bow"></div>
+   <div class="knot"></div>
+   <div class="base"></div>
+   <div class="lid"></div>
+  </div>
+
+  <div class="glow"></div>
+
+  <!-- HÌNH GẤU BÔNG ÔM TRÁI TIM -->
+  <svg class="bear" viewBox="0 0 220 220"
+       xmlns="http://www.w3.org/2000/svg">
+
+   <!-- Tai -->
+   <circle cx="55" cy="48" r="25" fill="#a96d50"/>
+   <circle cx="165" cy="48" r="25" fill="#a96d50"/>
+   <circle cx="55" cy="48" r="13" fill="#e9b6a5"/>
+   <circle cx="165" cy="48" r="13" fill="#e9b6a5"/>
+
+   <!-- Thân -->
+   <ellipse cx="110" cy="155" rx="65" ry="61" fill="#b98262"/>
+   <ellipse cx="110" cy="160" rx="42" ry="43" fill="#f1d2b9"/>
+
+   <!-- Đầu -->
+   <circle cx="110" cy="80" r="57" fill="#b98262"/>
+
+   <!-- Mõm -->
+   <ellipse cx="110" cy="98" rx="27" ry="21" fill="#f5ddc8"/>
+
+   <!-- Mắt -->
+   <circle cx="88" cy="78" r="4" fill="#49312c"/>
+   <circle cx="132" cy="78" r="4" fill="#49312c"/>
+
+   <!-- Mũi -->
+   <ellipse cx="110" cy="94" rx="7" ry="5" fill="#56352e"/>
+   <path d="M110 99 Q104 108 98 103 M110 99 Q116 108 122 103"
+         fill="none" stroke="#70483c" stroke-width="2"
+         stroke-linecap="round"/>
+
+   <!-- Má hồng -->
+   <ellipse cx="75" cy="99" rx="10" ry="6" fill="#ef9a9f" opacity=".65"/>
+   <ellipse cx="145" cy="99" rx="10" ry="6" fill="#ef9a9f" opacity=".65"/>
+
+   <!-- Trái tim -->
+   <path d="M110 181
+     C95 168 67 149 67 130
+     C67 108 94 103 110 126
+     C126 103 153 108 153 130
+     C153 149 125 168 110 181Z"
+     fill="#ff6f9f" stroke="#fff0f6" stroke-width="3"/>
+
+   <!-- Ánh sáng trái tim -->
+   <path d="M85 125 Q92 116 101 123"
+         fill="none" stroke="#ffd8e6"
+         stroke-width="4" stroke-linecap="round"/>
+
+   <!-- Hai tay ôm tim -->
+   <ellipse cx="69" cy="150" rx="18" ry="29"
+      fill="#b98262" transform="rotate(-32 69 150)"/>
+   <ellipse cx="151" cy="150" rx="18" ry="29"
+      fill="#b98262" transform="rotate(32 151 150)"/>
+
+   <!-- Bàn tay -->
+   <circle cx="76" cy="166" r="12" fill="#d49a79"/>
+   <circle cx="144" cy="166" r="12" fill="#d49a79"/>
+
+   <!-- Nơ nhỏ -->
+   <path d="M110 30 Q91 13 91 28 Q91 42 110 35
+            Q129 42 129 28 Q129 13 110 30Z"
+         fill="#ff91b8"/>
+   <circle cx="110" cy="32" r="5" fill="#ffe0ec"/>
+
+  </svg>
+
+ </section>
+
+ <div class="hint" id="hint">CHẠM ĐỂ MỞ QUÀ ♡</div>
+
+ <div style="margin-top:22px">
+  <button id="openBtn">Mở món quà 💗</button>
+ </div>
+
+ <!-- BỨC THƯ -->
+ <article class="letter" id="letter">
+
+  <h2>Gửi công chúa của những ngày bình yên 🌷</h2>
+
+  <p>
+   Không biết hôm nay công chúa đã vui hơn chút nào chưa,
+   nhưng mong rằng khi mở món quà nhỏ này,
+   chị sẽ nhận được một chút dịu dàng.
+  </p>
+
+  <p>
+   Nếu hôm nay có điều gì khiến chị không vui,
+   thì cho phép em gửi đến chị một bầu trời đầy sao
+   để mọi muộn phiền nhẹ đi một chút nhé.
+  </p>
+
+  <p>
+   Em không có phép màu để làm mọi thứ tốt lên ngay lập tức,
+   chỉ có một lời chúc thật lòng:
+   mong chị luôn được yêu thương,
+   luôn có thật nhiều lý do để mỉm cười.
+   Còn nếu vẫn đang giận thì…
+   cho em xin một cơ hội chuộc lỗi nha. 🥺
+  </p>
+
+  <p class="sign">
+   Một món quà nhỏ, gửi đến công chúa. 💗
+  </p>
+
+ </article>
+
+ <div class="footer">
+  MONG NHỮNG ĐIỀU DỊU DÀNG SẼ TÌM ĐẾN CHỊ ♡
+ </div>
+
 </main>
+
 <script>
-const gift=document.getElementById('gift'), letter=document.getElementById('letter'), hint=document.getElementById('hint'), btn=document.getElementById('openBtn');
-const heartCanvas=document.getElementById('heartCanvas');
-const ctx=heartCanvas.getContext('2d');
-let heartParticles=[], heartFrame=0, heartActive=false;
-function resizeHeartCanvas(){
- const rect=heartCanvas.getBoundingClientRect(), dpr=Math.min(window.devicePixelRatio||1,2);
- heartCanvas.width=Math.round(rect.width*dpr); heartCanvas.height=Math.round(rect.height*dpr);
- ctx.setTransform(dpr,0,0,dpr,0,0);
-}
-function heartPoint(t, scale){
- // Đường cong trái tim tham số
- return {x:16*Math.pow(Math.sin(t),3)*scale,
- y:-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*scale};
-}
-function initHeartParticles(){
- resizeHeartCanvas();
- const rect=heartCanvas.getBoundingClientRect();
- const count=150;
- heartParticles=Array.from({length:count},(_,i)=>{
-   const t=(i/count)*Math.PI*2;
-   const jitter=(Math.random()-.5)*5;
-   return {t, jitter, size:1+Math.random()*2.1, phase:Math.random()*Math.PI*2, speed:.004+Math.random()*.008};
- });
- heartActive=true;
-}
-function animateHeart(){
- if(!heartActive)return;
- const w=heartCanvas.clientWidth,h=heartCanvas.clientHeight;
- ctx.clearRect(0,0,w,h);
- const cx=w/2, cy=h/2+2, scale=Math.min(w/31,h/29)*.76;
- heartFrame+=.012;
- // Vòng hạt nhỏ xoay theo đường viền trái tim
- heartParticles.forEach((p,i)=>{
-   const t=p.t+heartFrame;
-   const pt=heartPoint(t,scale);
-   const pulse=Math.sin(heartFrame*2+p.phase)*1.8;
-   const x=cx+pt.x+(p.jitter+pulse)*Math.cos(t);
-   const y=cy+pt.y+(p.jitter+pulse)*Math.sin(t);
-   const alpha=.48+.45*(.5+.5*Math.sin(heartFrame*3+p.phase));
-   ctx.beginPath();
-   ctx.fillStyle=`rgba(255, ${150+Math.floor(70*Math.sin(p.phase))}, ${195+Math.floor(50*Math.sin(p.phase))}, ${alpha})`;
-   ctx.shadowBlur=9;ctx.shadowColor='rgba(255,150,210,.9)';
-   ctx.arc(x,y,p.size,0,Math.PI*2);ctx.fill();
- });
- // Hạt bay lấp lánh quanh trái tim
- for(let i=0;i<18;i++){
-   const a=heartFrame*(i%2?1:-.7)+i*2.4;
-   const r=scale*(1.05+.12*Math.sin(heartFrame*2+i));
-   const x=cx+Math.cos(a)*r, y=cy+Math.sin(a)*r*.72;
-   ctx.beginPath();ctx.fillStyle=`rgba(255,235,250,${.25+.55*(.5+.5*Math.sin(a*3))})`;
-   ctx.shadowBlur=7;ctx.shadowColor='#ffc5e5';ctx.arc(x,y,1.1,0,Math.PI*2);ctx.fill();
- }
- requestAnimationFrame(animateHeart);
-}
-window.addEventListener('resize',()=>{if(heartActive)resizeHeartCanvas()});
+const gift = document.getElementById('gift');
+const letter = document.getElementById('letter');
+const hint = document.getElementById('hint');
+const btn = document.getElementById('openBtn');
+const scene = document.getElementById('scene');
+
+let opened = false;
+
 function openGift(){
- if(gift.classList.contains('open')) return;
- gift.classList.add('open'); letter.classList.add('show'); hint.textContent='MÓN QUÀ NHỎ ĐÃ ĐƯỢC MỞ 💗'; btn.textContent='Đã mở quà rồi 💖';
- if(!heartActive){initHeartParticles();animateHeart();}
- for(let i=0;i<22;i++){const s=document.createElement('span');s.className='spark';s.textContent=['✦','♡','✨','✧'][i%4];s.style.left=(35+Math.random()*30)+'vw';s.style.top=(55+Math.random()*25)+'vh';s.style.setProperty('--x',(Math.random()*180-90)+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),2500)}
+
+ if(opened) return;
+
+ opened = true;
+
+ gift.classList.add('open');
+
+ hint.textContent = 'MÓN QUÀ NHỎ DÀNH RIÊNG CHO CHỊ 💗';
+ btn.textContent = 'Đã mở quà rồi 💖';
+
+ // Gấu bông xuất hiện
+ setTimeout(()=>{
+  scene.classList.add('revealed');
+ },650);
+
+ // Hiện thư
+ setTimeout(()=>{
+  letter.classList.add('show');
+ },850);
+
+ // Trái tim bay
+ for(let i=0;i<28;i++){
+
+  const s = document.createElement('span');
+
+  s.className = 'spark';
+  s.textContent = ['♡','♥','💗','✨'][i%4];
+
+  s.style.left = (35+Math.random()*30)+'vw';
+  s.style.top = (55+Math.random()*25)+'vh';
+
+  s.style.setProperty(
+   '--x',
+   (Math.random()*180-90)+'px'
+  );
+
+  document.body.appendChild(s);
+
+  setTimeout(()=>s.remove(),2600);
+ }
 }
-gift.addEventListener('click',openGift);gift.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift()}});
+
+gift.addEventListener('click',openGift);
+
+gift.addEventListener('keydown',e=>{
+ if(e.key==='Enter'||e.key===' '){
+  e.preventDefault();
+  openGift();
+ }
+});
+
 btn.addEventListener('click',openGift);
 </script>
+
 </body>
 </html>
